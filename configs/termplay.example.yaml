@@ -1,0 +1,50 @@
+# termplay example config — copy to one of:
+#   Linux:   ~/.config/termplay/config.yaml
+#   macOS:   ~/Library/Application Support/termplay/config.yaml
+#   Windows: %APPDATA%\termplay\config.yaml
+#
+# All keys are optional. Unset keys fall back to the defaults baked into the
+# binary, so this file shows every supported option.
+
+# Theme: one of "default", "solarized", "monokai".
+theme: default
+
+# Music library roots. Each entry is walked recursively for audio files.
+# max_depth: 0 means unlimited. max_file_size_bytes: 0 means use scanner default.
+library:
+  - path: ~/Music
+  - path: ~/Audiobooks
+    max_depth: 2
+
+# Key bindings. Values use Bubble Tea's KeyMsg.String() format
+# (e.g. "space", "right", "shift+left", "ctrl+c"). Anything not listed
+# here keeps the default binding.
+keybindings:
+  toggle_pause: "space"
+  next: "n"
+  previous: "p"
+  volume_up: ">"
+  volume_down: "<"
+  seek_forward: "right"
+  seek_backward: "left"
+  seek_forward_long: "shift+right"
+  seek_backward_long: "shift+left"
+  search: "/"
+  play_selected: "enter"
+  add_to_queue: "a"
+  switch_view: "tab"
+  toggle_shuffle: "s"
+  cycle_repeat: "r"
+  help: "?"
+  quit: "q"
+
+# mpv backend. mpv_path may be an absolute path or anything on $PATH.
+player:
+  mpv_path: mpv
+  volume: 80
+  extra_args: []
+
+# Library scanner tuning.
+scanner:
+  max_file_size_bytes: 209715200  # 200 MiB
+  follow_symlinks: false
